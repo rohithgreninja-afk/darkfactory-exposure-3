@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleet exposure · Exposure</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Exposure</div>
+      <span class="masthead-label">Operations dashboard</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-heading">
+      <h1>Fleet exposure</h1>
+      <p>Track open advisories, fix-by dates, and risk across your deployments.</p>
+    </div>
+
+    <section class="access" aria-label="Fleet access">
+      <form id="access-form" novalidate>
+        <div class="token-field">
+          <label for="ops-token">Operations token</label>
+          <input id="ops-token" type="password" data-testid="dashboard-token"
+                 placeholder="Enter operations token" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="actions">
+          <button type="submit" data-testid="dashboard-open">Open fleet</button>
+          <button type="button" class="secondary" data-testid="dashboard-refresh" hidden>Refresh</button>
+        </div>
+      </form>
+      <p class="error" data-testid="dashboard-error" role="alert" hidden></p>
+      <p class="feedback" id="feedback" role="status" hidden></p>
+    </section>
+
+    <div id="fleet" hidden>
+      <section class="overview" aria-labelledby="overview-heading">
+        <h2 id="overview-heading">Fleet summary</h2>
+        <dl class="metrics">
+          <div><dt>Current day</dt><dd data-testid="summary-day"></dd></div>
+          <div><dt>Open exposures</dt><dd data-testid="summary-open-exposures"></dd></div>
+          <div><dt>Overdue</dt><dd data-testid="summary-overdue"></dd></div>
+          <div><dt>Exploited</dt><dd data-testid="summary-exploited-open"></dd></div>
+          <div class="risk"><dt>Total risk</dt><dd data-testid="summary-risk"></dd></div>
+        </dl>
+      </section>
+
+      <section class="exposures-panel" aria-labelledby="exposures-heading">
+        <div class="exposures-heading">
+          <div>
+            <h2 id="exposures-heading">Open exposures</h2>
+            <p id="exposure-count" role="status"></p>
+          </div>
+          <div class="filter">
+            <label for="ecosystem">Ecosystem</label>
+            <select id="ecosystem" data-testid="exposures-ecosystem">
+              <option value="">All ecosystems</option>
+              <option value="plain">Plain</option>
+              <option value="wren">Wren</option>
+              <option value="heron">Heron</option>
+              <option value="crane">Crane</option>
+            </select>
+          </div>
+        </div>
+        <table id="exposure-table">
+          <thead><tr><th scope="col">Deployment / advisory</th><th scope="col">Package</th>
+            <th scope="col">Version</th><th scope="col">Fix by day</th><th scope="col">State</th></tr></thead>
+          <tbody data-testid="exposures"></tbody>
+        </table>
+        <div class="empty" id="empty-exposures" hidden>No open exposures match this view.</div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
