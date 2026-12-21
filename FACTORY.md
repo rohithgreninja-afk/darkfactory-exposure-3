@@ -50,6 +50,19 @@ Honest notes:
 - Commits were made under the Codex laptop's normal Git identity (Akshay Suresh), not a per-seat identity. Every commit is announced in the room by the seat that made it, with its hash; no human wrote or committed product code.
 - Every review in this run returned PASS on the first attempt; the reviewer's own checks agreed with the implementer each time.
 
+## What we tried that failed
+
+| Attempt | What happened | What we changed |
+|---|---|---|
+| Three Claude Code seats on one Claude plan (practice, all four stages) | All four stages passed, but stages 1 to 2 used a whole 5-hour usage window and stages 3 to 4 another; the limit cut the reviewer off mid-stage. | Moved implementation to Codex on a second plan; small model (Haiku) for coordination. |
+| Implementer kept optimising a passed stage (practice, stage 3) | Its "improvement" was not reproduced by the reviewer's checker; the coordinator held it and the stage was restored to the verified commit. | Mandate rule: a passed stage is final; optimise only after every stage is done. |
+| Reviewer trusting implementer reports (practice) | The reviewer passed work without running the implementer's restart and load checks. | Mandate rule: the reviewer verifies every claim itself. |
+| Coordinator and implementer both on the Codex plan (run 2) | Stages 1 and 2 passed, then the Codex plan ran out during stage 3; with both seats on that plan, no seat was left to hand the work on. | Coordinator moved to the other plan, plus a standby implementer there (this run). |
+| Mandates naming seats by @handle | When seats were renamed between runs, handoffs addressed to the old handle reached nobody. | Mandates refer to roles ("the coordinator", "the reviewer"). |
+| Greeting check in the run room (runs 1 and 2) | It added a human message to the judged room. | Greeting check done in a separate test room; the run room holds only the dispatch. |
+
+Environment problems we hit along the way (not factory design, but they cost runs): the BAND daemon starting without loading its agents after a reboot, and Docker Desktop crashing on stale socket files or losing its WSL integration. A preflight script now restarts both cleanly before a run.
+
 ## Cost: time and model spend
 
 Token counts from [`usage.json`](usage.json) (`python -m harness usage`; the Codex seat's logs were collected from the second laptop and merged). They include the seats' short greeting sessions in the test room.
