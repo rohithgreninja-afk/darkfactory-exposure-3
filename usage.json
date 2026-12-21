@@ -1,0 +1,33 @@
+{
+  "workspace": "C:\\Projects\\darkfactory\\darkfactory-exposure-3",
+  "sessions": 12,
+  "models": {
+    "claude-haiku-5-5": {
+      "input": 170,
+      "cache_write": 388171,
+      "cache_read": 13331099,
+      "output": 47632,
+      "first": "2026-12-21T03:57:58.149Z",
+      "last": "2026-12-21T05:04:58.658Z",
+      "sessions": 3
+    },
+    "claude-sonnet-5-5": {
+      "input": 230,
+      "cache_write": 613519,
+      "cache_read": 15492023,
+      "output": 125744,
+      "first": "2026-12-21T03:57:59.092Z",
+      "last": "2026-12-21T05:04:52.796Z",
+      "sessions": 6
+    },
+    "gpt-6.2-sol": {
+      "input": 207248,
+      "cache_write": 0,
+      "cache_read": 8746080,
+      "output": 70941,
+      "first": "2026-12-21T03:57:42.032Z",
+      "last": "2026-12-21T05:05:10.057Z",
+      "sessions": 3
+    }
+  }
+}
